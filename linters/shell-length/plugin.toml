@@ -1,0 +1,20 @@
+config_version = "0"
+
+[plugins.definitions.shell-length]
+file_types = ["shell"]
+version = "1.0.0"
+known_good_version = "1.0.0"
+latest_version = "1.0.0"
+description = "Flags shell scripts longer than 100 lines"
+
+[plugins.definitions.shell-length.drivers.lint]
+script = '''awk 'function report() { if (n > 100) printf "1:%d:too-long:Shell script is %d lines; the limit is 100. Write it in TypeScript on Bun instead.:%s\n", n, n, f } FNR == 1 && NR > 1 { report() } { f = FILENAME; n = FNR } END { if (NR) report() }' ${target}'''
+success_codes = [0]
+output = "stdout"
+output_missing = "no_issues"
+output_format = "regex"
+output_regex = "(?m)^(?P<line>\\d+):(?P<end_line>\\d+):(?P<code>[^:]+):(?P<message>[^:]+):(?P<path>.+)$"
+output_level = "medium"
+batch = true
+cache_results = true
+suggested = "never"
