@@ -22,7 +22,19 @@ To try a local checkout of this repository, replace `repository` and `branch` wi
 
 ## Plugins
 
-None yet.
+### shell-length
+
+Flags shell scripts longer than 100 lines, the limit in Google's Shell Style Guide. A script that long is a program, and belongs in a general-purpose language.
+
+The issue covers the whole file, so on a pull request it is reported whenever the change touches a script over 100 lines, including when lines inserted near the top push it over. Exclude scripts you aren't ready to shorten. It runs `awk` and needs no runtime.
+
+Exempt existing scripts in each repository, not here:
+
+```toml
+[[exclude]]
+plugins = ["shell-length"]
+file_patterns = ["scripts/legacy-deploy.sh"]
+```
 
 ## License
 
